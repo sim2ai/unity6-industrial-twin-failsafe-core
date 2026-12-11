@@ -12,6 +12,9 @@
 .vscode/
 .idea/
 *.csproj
+!ci/DeterministicTwin.CI.Tests.csproj
+ci/bin/
+ci/obj/
 *.unityproj
 *.sln
 *.suo
