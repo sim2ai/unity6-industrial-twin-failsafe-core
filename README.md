@@ -1,8 +1,10 @@
 # Unity 6.3 Clean-Room Deterministic Digital Twin Core (MIT)
 
+[![Deterministic Fault Gate CI](https://github.com/sim2ai/unity6-industrial-twin-failsafe-core/actions/workflows/ci.yml/badge.svg)](https://github.com/sim2ai/unity6-industrial-twin-failsafe-core/actions/workflows/ci.yml)
 [![Unity 6.3](https://img.shields.io/badge/Unity-6000.3.28f1-111827?style=flat-square&logo=unity)](https://unity.com/)
 [![Live Sandbox](https://img.shields.io/badge/Zero--Install%20Demo-Launch%20Interactive%20Sandbox-22D3EE?style=flat-square)](https://sim2ai.github.io/unity6-industrial-twin-failsafe-core/)
 [![NUnit EditMode](https://img.shields.io/badge/NUnit%20Fault%20Gate-13%2F13%20PASS-10B981?style=flat-square)](#reproduce-nunit--mutation-gate)
+[![UPM Ready](https://img.shields.io/badge/Unity%20UPM-Git%20URL%20Install-6366F1?style=flat-square)](#quick-install-via-unity-package-manager-upm)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0EA5E9?style=flat-square)](./LICENSE)
 
 **[English](./README.md) · [简体中文说明](./README_CN.md) · [▶ Launch Zero-Install Interactive Fault Sandbox (GitHub Pages)](https://sim2ai.github.io/unity6-industrial-twin-failsafe-core/) · [Cloudflare Mirror (en.sim2ai.cn/demo)](https://en.sim2ai.cn/demo/) · [中文主站 (sim2ai.cn)](https://sim2ai.cn/)**
@@ -46,7 +48,17 @@ Sanitized clean-room reference scenarios verifying telemetry custody, inertial c
 
 ## Reproduce NUnit & Mutation Gate
 
-All 13 fault-injection and mutation tests live in [`DeterministicTwinFaultTests.cs`](./Assets/PhysicalAILab.DeterministicTwin/Tests/EditMode/DeterministicTwinFaultTests.cs) and were verified in headless **Unity `6000.3.28f1`** (`Verification/TestResults_Pass.xml`, `Verification/TestResults_MutationFail.xml`, `Verification/nunit_summary.json`):
+All 13 fault-injection and mutation tests live in [`DeterministicTwinFaultTests.cs`](./Assets/PhysicalAILab.DeterministicTwin/Tests/EditMode/DeterministicTwinFaultTests.cs) and run automatically on every push via [**.NET 8 NUnit CI**](./.github/workflows/ci.yml) as well as headless **Unity `6000.3.28f1`** (`Verification/TestResults_Pass.xml`, `Verification/TestResults_MutationFail.xml`, `Verification/nunit_summary.json`):
+
+### Quick Install via Unity Package Manager (UPM)
+
+In Unity (`2022.3+` / `Unity 6.3`), open **Window → Package Manager → `+` → Add package from git URL...** and paste:
+
+```text
+https://github.com/sim2ai/unity6-industrial-twin-failsafe-core.git?path=/Assets/PhysicalAILab.DeterministicTwin
+```
+
+*(Or run the standalone `.NET 8` CI suite directly without Unity via `dotnet test ci/DeterministicTwin.CI.Tests.csproj`.)*
 
 ```bash
 # 1. Clone this clean-room Unity 6.3 repository

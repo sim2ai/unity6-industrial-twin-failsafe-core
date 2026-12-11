@@ -1,0 +1,30 @@
+{
+  "name": "cn.sim2ai.deterministic-twin",
+  "version": "1.0.0",
+  "displayName": "SIM2AI Deterministic Industrial Twin Core",
+  "description": "Clean-room deterministic C# primitives (TelemetryGuard, EquipmentInterlock, SharedResourceArbiter, DeterministicSimClock) and 13 NUnit fault-injection tests for Unity 6.3 industrial digital twins.",
+  "unity": "6000.3",
+  "license": "MIT",
+  "documentationUrl": "https://sim2ai.github.io/unity6-industrial-twin-failsafe-core/",
+  "changelogUrl": "https://github.com/sim2ai/unity6-industrial-twin-failsafe-core/blob/main/Assets/PhysicalAILab.DeterministicTwin/CHANGELOG.md",
+  "licensesUrl": "https://github.com/sim2ai/unity6-industrial-twin-failsafe-core/blob/main/LICENSE",
+  "keywords": [
+    "digital-twin",
+    "deterministic",
+    "industrial",
+    "simulation",
+    "physical-ai",
+    "interlock",
+    "failsafe",
+    "unity6"
+  ],
+  "author": {
+    "name": "SIM2AI · Physical AI Lab",
+    "email": "xian@sim2ai.cn",
+    "url": "https://en.sim2ai.cn"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sim2ai/unity6-industrial-twin-failsafe-core.git"
+  }
+}

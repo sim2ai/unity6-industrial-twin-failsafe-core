@@ -1,11 +1,13 @@
 # Unity 6.3 确定性工业数字孪生净室核心（MIT 开源）
 
+[![Deterministic Fault Gate CI](https://github.com/sim2ai/unity6-industrial-twin-failsafe-core/actions/workflows/ci.yml/badge.svg)](https://github.com/sim2ai/unity6-industrial-twin-failsafe-core/actions/workflows/ci.yml)
 [![Unity 6.3](https://img.shields.io/badge/Unity-6000.3.28f1-111827?style=flat-square&logo=unity)](https://unity.com/)
 [![在线交互沙盘](https://img.shields.io/badge/免安装在线Demo-点击实时体验-22D3EE?style=flat-square)](https://sim2ai.github.io/unity6-industrial-twin-failsafe-core/)
 [![NUnit EditMode](https://img.shields.io/badge/NUnit%20故障门禁-13%2F13%20PASS-10B981?style=flat-square)](#30-秒复现-nunit-与变异拦截门禁)
+[![UPM Ready](https://img.shields.io/badge/Unity%20UPM-一键Git包导入-6366F1?style=flat-square)](#unity-package-manager-upm-一键安装)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0EA5E9?style=flat-square)](./LICENSE)
 
-**[English README](./README.md) · [简体中文说明](./README_CN.md) · [▶ 免安装网页交互故障沙盘 (GitHub Pages)](https://sim2ai.github.io/unity6-industrial-twin-failsafe-core/) · [海外镜像 (en.sim2ai.cn/demo)](https://en.sim2ai.cn/demo/) · [中文主站与企业方案体检 (sim2ai.cn)](https://sim2ai.cn/)**
+**[English README](./README.md) · [简体中文说明](./README_CN.md) · [▶ 免安装网页交互沙盘 (国内阿里云高速 · 简体中文)](https://sim2ai.cn/portal-assets/demo/index.html) · [GitHub Pages](https://sim2ai.github.io/unity6-industrial-twin-failsafe-core/) · [海外镜像 (en.sim2ai.cn/demo)](https://en.sim2ai.cn/demo/) · [中文主站 (sim2ai.cn)](https://sim2ai.cn/)**
 
 > **花几十万搭的工厂三维大屏，为什么交付三个月往往就被一线悄悄关掉？**  
 > 因为大多数大屏只是一部“播给你看的动画片”：网线一拔还停在最后一次绿灯、拍下急停松手自己又转、30 FPS 和 60 FPS 跑十倍速快慢差一倍。  
@@ -46,7 +48,17 @@
 
 ## 30 秒复现 NUnit 与变异拦截门禁
 
-全套 13 条故障注入与变异捕获测试位于 [`DeterministicTwinFaultTests.cs`](./Assets/PhysicalAILab.DeterministicTwin/Tests/EditMode/DeterministicTwinFaultTests.cs)，已在 **Unity `6000.3.28f1`** 无界面命令行跑通实证（见 [`Verification/TestResults_Pass.xml`](./Verification/TestResults_Pass.xml)、[`Verification/TestResults_MutationFail.xml`](./Verification/TestResults_MutationFail.xml) 与 [`Verification/nunit_summary.json`](./Verification/nunit_summary.json)）：
+全套 13 条故障注入与变异捕获测试位于 [`DeterministicTwinFaultTests.cs`](./Assets/PhysicalAILab.DeterministicTwin/Tests/EditMode/DeterministicTwinFaultTests.cs)，每次提交都会自动通过 [**.NET 8 NUnit CI 流水线**](./.github/workflows/ci.yml) 验证（包含全部 `13/13` 回归与 `T06` 变异自动拦截），同时保留 **Unity `6000.3.28f1`** 实测证明（见 [`Verification/TestResults_Pass.xml`](./Verification/TestResults_Pass.xml)、[`Verification/TestResults_MutationFail.xml`](./Verification/TestResults_MutationFail.xml) 与 [`Verification/nunit_summary.json`](./Verification/nunit_summary.json)）：
+
+### Unity Package Manager (UPM) 一键安装
+
+在 Unity 中依次点击 **Window → Package Manager → 左上角 `+` → Add package from git URL...**，直接贴入以下地址即可导入净室核心包与测试：
+
+```text
+https://github.com/sim2ai/unity6-industrial-twin-failsafe-core.git?path=/Assets/PhysicalAILab.DeterministicTwin
+```
+
+*（无需打开 Unity 也可直接在命令行运行 `dotnet test ci/DeterministicTwin.CI.Tests.csproj` 复现全部 13 项故障测试。）*
 
 ```bash
 # 1. 克隆本净室 Unity 6.3 参考工程
