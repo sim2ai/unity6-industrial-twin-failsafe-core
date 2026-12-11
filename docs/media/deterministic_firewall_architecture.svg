@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" width="1280" height="540">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1017"/>
+      <stop offset="100%" stop-color="#101826"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="540" rx="16" fill="url(#bgGrad)"/>
+  <rect x="16" y="16" width="1248" height="508" rx="12" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="48" y="60" fill="#22D3EE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" letter-spacing="2">SIM2AI · CLEAN-ROOM UNITY 6.3 ARCHITECTURE (MIT CORE)</text>
+  <text x="48" y="94" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="26" font-weight="800">4-Layer Deterministic Digital Twin Firewall</text>
+  <text x="48" y="120" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="14">AI &amp; UI propose actions freely. Only deterministic C# invariants issue clearance tokens. Hardware PLCs remain the site safety floor.</text>
+
+  <!-- Layer 1: Command Proposal -->
+  <rect x="48" y="156" width="242" height="236" rx="12" fill="#131B26" stroke="#334155" stroke-width="1.5"/>
+  <rect x="48" y="156" width="242" height="6" rx="3" fill="#F59E0B"/>
+  <text x="68" y="190" fill="#F59E0B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">LAYER 01 · PROPOSAL</text>
+  <text x="68" y="218" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="17.5" font-weight="700">AI Planner &amp; Operator UI</text>
+  <text x="68" y="248" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="13">Unprivileged Command Intent:</text>
+  <rect x="68" y="266" width="202" height="34" rx="6" fill="#0B1017" stroke="#1E293B"/>
+  <text x="80" y="288" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">RequestStart(blower)</text>
+  <rect x="68" y="310" width="202" height="34" rx="6" fill="#0B1017" stroke="#1E293B"/>
+  <text x="80" y="332" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">TryRequestLease(lane)</text>
+  <text x="68" y="374" fill="#F59E0B" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="12" font-weight="600">Never writes actuation directly</text>
+
+  <line x1="290" y1="274" x2="324" y2="274" stroke="#22D3EE" stroke-width="2" marker-end="url(#arrowCyan)"/>
+
+  <!-- Layer 2: Deterministic C# Verifier (Centerpiece) -->
+  <rect x="332" y="148" width="376" height="252" rx="12" fill="#131F2E" stroke="#22D3EE" stroke-width="2"/>
+  <rect x="332" y="148" width="376" height="6" rx="3" fill="#22D3EE"/>
+  <text x="352" y="182" fill="#22D3EE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">LAYER 02 · C# DETERMINISTIC VERIFIER</text>
+  <text x="352" y="210" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="18" font-weight="800">4 Field-Exam Guardrails (MIT)</text>
+
+  <rect x="352" y="226" width="336" height="34" rx="6" fill="#0B1017" stroke="#164E63"/>
+  <text x="364" y="247" fill="#67E8F9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">1. TelemetryGuard&lt;T&gt; · OnPacket / OnTick</text>
+
+  <rect x="352" y="268" width="336" height="34" rx="6" fill="#0B1017" stroke="#164E63"/>
+  <text x="364" y="289" fill="#67E8F9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">2. EquipmentInterlock · CoastDown + HOLD</text>
+
+  <rect x="352" y="310" width="336" height="34" rx="6" fill="#0B1017" stroke="#164E63"/>
+  <text x="364" y="331" fill="#67E8F9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">3. SharedResourceArbiter · LeaseToken Gen</text>
+
+  <rect x="352" y="352" width="336" height="34" rx="6" fill="#0B1017" stroke="#164E63"/>
+  <text x="364" y="373" fill="#67E8F9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">4. NUnit Fault Gate · 13/13 + T06 Mutation</text>
+
+  <line x1="708" y1="274" x2="742" y2="274" stroke="#10B981" stroke-width="2" marker-end="url(#arrowGreen)"/>
+
+  <!-- Layer 3: Fixed-Step Simulation Kernel -->
+  <rect x="750" y="156" width="242" height="236" rx="12" fill="#131B26" stroke="#10B981" stroke-width="1.5"/>
+  <rect x="750" y="156" width="242" height="6" rx="3" fill="#10B981"/>
+  <text x="770" y="190" fill="#10B981" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">LAYER 03 · FIXED KERNEL</text>
+  <text x="770" y="218" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="18" font-weight="700">Deterministic Clock</text>
+  <rect x="770" y="238" width="202" height="46" rx="6" fill="#0B1017" stroke="#1E293B"/>
+  <text x="782" y="258" fill="#A7F3D0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">DeterministicSimClock</text>
+  <text x="782" y="275" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">dt = 0.02s (50 Hz fixed)</text>
+  <rect x="770" y="294" width="202" height="46" rx="6" fill="#0B1017" stroke="#1E293B"/>
+  <text x="782" y="314" fill="#A7F3D0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">InteractiveClockPump</text>
+  <text x="782" y="331" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">1x/4x/10x · BacklogWarn</text>
+  <text x="770" y="374" fill="#10B981" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="12" font-weight="600">30 FPS == 60 FPS Grant Order</text>
+
+  <line x1="992" y1="274" x2="1026" y2="274" stroke="#22D3EE" stroke-width="2" marker-end="url(#arrowCyan)"/>
+
+  <!-- Layer 4: Unity 6 Presentation -->
+  <rect x="1034" y="156" width="198" height="236" rx="12" fill="#131B26" stroke="#334155" stroke-width="1.5"/>
+  <rect x="1034" y="156" width="198" height="6" rx="3" fill="#64748B"/>
+  <text x="1052" y="190" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">LAYER 04 · VISUAL</text>
+  <text x="1052" y="218" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="18" font-weight="700">Unity 6.3 Scene</text>
+  <text x="1052" y="250" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="13">Read-Only Projection</text>
+  <text x="1052" y="276" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="12">• QualityBad → Gray HUD</text>
+  <text x="1052" y="298" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="12">• HoldLatched → Amber</text>
+  <text x="1052" y="320" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="12">• Valid Lease → Active</text>
+  <text x="1052" y="374" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="12" font-weight="600">Zero logic in Update()</text>
+
+  <!-- Bottom Safety Floor Banner -->
+  <rect x="48" y="424" width="1184" height="72" rx="10" fill="#0E1722" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="72" y="454" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="14" font-weight="700">HARD SITE FLOOR: Independent Hardware PLC &amp; Physical E-Stop Circuitry</text>
+  <text x="72" y="478" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="13">Clean-room simulation &amp; architectural verification primitives only · Zero production SCADA/PLC control writes · Unity 6000.3.28f1 Verified · sim2ai.cn</text>
+</svg>

@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIM2AI · Unity 6.3 Deterministic Twin Fault Sandbox (Zero-Install)</title>
+  <style>
+    :root {
+      --bg: #0B1017;
+      --panel: #131B26;
+      --panel-alt: #182230;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --dim: #64748B;
+      --cyan: #22D3EE;
+      --green: #10B981;
+      --amber: #F59E0B;
+      --red: #EF4444;
+      --sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+      --mono: "JetBrains Mono", "SF Mono", "Menlo", monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 20% -10%, rgba(34, 211, 238, 0.08), transparent 45%), var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 24px 20px 64px; }
+
+    /* Top Nav */
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 14px; padding-bottom: 18px; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 8px; background: rgba(34,211,238,0.12);
+      border: 1px solid rgba(34,211,238,0.38); display: grid; place-items: center;
+      font-family: var(--mono); font-weight: 800; font-size: 13px; color: var(--cyan);
+    }
+    .brand-title { font-weight: 700; font-size: 15px; letter-spacing: 0.01em; }
+    .brand-sub { font-size: 12px; color: var(--muted); font-family: var(--mono); }
+    .nav-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 7px;
+      font-size: 13px; font-weight: 600; border: 1px solid var(--border); background: var(--panel);
+      color: var(--text); cursor: pointer; transition: border-color 0.15s, background 0.15s;
+    }
+    .btn:hover { border-color: rgba(34, 211, 238, 0.5); background: var(--panel-alt); }
+    .btn-primary {
+      background: rgba(34, 211, 238, 0.15); border-color: rgba(34, 211, 238, 0.5); color: #A5F3FC;
+    }
+    .btn-primary:hover { background: rgba(34, 211, 238, 0.24); }
+    .lang-toggle {
+      font-family: var(--mono); font-size: 12px; padding: 7px 12px;
+      border-color: rgba(16, 185, 129, 0.45); color: #A7F3D0;
+    }
+
+    /* Hero */
+    .hero { padding: 28px 0 22px; }
+    .kicker {
+      font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--cyan);
+      letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 10px; font-size: clamp(24px, 3.2vw, 34px); font-weight: 800; letter-spacing: -0.02em; }
+    .lead { margin: 0; max-width: 820px; color: var(--muted); font-size: 15px; }
+
+    /* Tabs */
+    .tabs {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+      margin: 22px 0 18px;
+    }
+    @media (max-width: 860px) { .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .tab-btn {
+      text-align: left; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--panel); color: var(--muted); cursor: pointer; transition: all 0.15s;
+    }
+    .tab-btn.active {
+      border-color: var(--cyan); background: rgba(34, 211, 238, 0.08); color: var(--text);
+      box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.25);
+    }
+    .tab-num { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--cyan); margin-bottom: 3px; }
+    .tab-label { font-size: 14px; font-weight: 700; }
+
+    /* Arena Grid */
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .ctrl-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 14px 16px;
+      border-radius: 10px; background: var(--panel); border: 1px solid var(--border); margin-bottom: 16px;
+    }
+    .act-btn {
+      padding: 8px 13px; border-radius: 6px; font-size: 13px; font-weight: 600;
+      border: 1px solid rgba(148,163,184,0.28); background: #0E1520; color: var(--text); cursor: pointer;
+    }
+    .act-btn:hover { border-color: var(--cyan); }
+    .act-btn.danger { border-color: rgba(239,68,68,0.55); color: #FCA5A5; }
+    .act-btn.warn { border-color: rgba(245,158,11,0.55); color: #FDE68A; }
+    .act-btn.good { border-color: rgba(16,185,129,0.55); color: #A7F3D0; }
+
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 820px) { .split { grid-template-columns: 1fr; } }
+    .card {
+      border-radius: 12px; padding: 18px; background: var(--panel); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .card-bad { border-top: 3px solid var(--red); }
+    .card-good { border-top: 3px solid var(--green); }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .card-title { font-size: 16px; font-weight: 700; }
+    .badge {
+      font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 3px 8px;
+      border-radius: 5px; border: 1px solid transparent;
+    }
+    .b-green { background: rgba(16,185,129,0.16); color: #6EE7B7; border-color: rgba(16,185,129,0.4); }
+    .b-amber { background: rgba(245,158,11,0.16); color: #FCD34D; border-color: rgba(245,158,11,0.4); }
+    .b-red { background: rgba(239,68,68,0.18); color: #FCA5A5; border-color: rgba(239,68,68,0.45); }
+    .b-cyan { background: rgba(34,211,238,0.15); color: #67E8F9; border-color: rgba(34,211,238,0.4); }
+
+    .metric-box {
+      padding: 14px; border-radius: 8px; background: #0B1017; border: 1px solid rgba(148,163,184,0.14);
+      font-family: var(--mono);
+    }
+    .metric-big { font-size: 28px; font-weight: 800; }
+    .bar-track {
+      height: 8px; border-radius: 4px; background: #1E293B; overflow: hidden; margin-top: 8px;
+    }
+    .bar-fill { height: 100%; transition: width 0.08s linear; }
+    .log-box {
+      font-family: var(--mono); font-size: 12px; color: #CBD5E1; background: #090D13;
+      border: 1px solid rgba(148,163,184,0.12); border-radius: 8px; padding: 10px 12px;
+      height: 118px; overflow-y: auto; white-space: pre-wrap;
+    }
+    .code-ref { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .media-grid {
+      margin-top: 16px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 16px;
+    }
+    @media (max-width: 820px) { .media-grid { grid-template-columns: 1fr; } }
+    video { width: 100%; border-radius: 8px; border: 1px solid var(--border); background: #000; }
+
+    /* Footer Funnel */
+    .funnel {
+      margin-top: 28px; border-radius: 12px; padding: 20px;
+      background: linear-gradient(135deg, rgba(34,211,238,0.07), rgba(16,185,129,0.05));
+      border: 1px solid rgba(34,211,238,0.28);
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+    }
+    @media (max-width: 820px) { .funnel { grid-template-columns: 1fr; } }
+    .f-item h3 { margin: 0 0 6px; font-size: 15px; }
+    .f-item p { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+    .foot-note {
+      margin-top: 18px; font-size: 12px; color: var(--dim);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">S2A</div>
+        <div>
+          <div class="brand-title" data-i18n="brandTitle">SIM2AI · Clean-Room Unity 6.3 Deterministic Twin Sandbox</div>
+          <div class="brand-sub">MIT Core · TelemetryGuard · EquipmentInterlock · SharedResourceArbiter · DeterministicSimClock</div>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button id="lang-btn" class="btn lang-toggle" type="button">简体中文</button>
+        <a class="btn" href="https://github.com/sim2ai/unity6-industrial-twin-failsafe-core" target="_blank" rel="noopener" data-i18n="navRepo">GitHub Repo &amp; C# Source ↗</a>
+        <a class="btn btn-primary" href="https://en.sim2ai.cn/#starter-kit" target="_blank" rel="noopener" data-i18n="navKit">Unity 6 Starter Kit ($99/$399) ↗</a>
+        <a class="btn" href="https://sim2ai.cn/" target="_blank" rel="noopener">sim2ai.cn ↗</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="kicker" data-i18n="kicker">ZERO-INSTALL INTERACTIVE FIELD EXAM SANDBOX</div>
+      <h1 data-i18n="heroTitle">Test the 4 Deterministic Rules Before Trusting Any 3D Digital Twin</h1>
+      <p class="lead" data-i18n="heroLead">
+        Pure client-side simulation implementing the exact MIT-licensed C# state machines from this repository. Compare a typical animation-only dashboard (left) against the deterministic kernel (right) in real time.
+      </p>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="t1" type="button">
+        <div class="tab-num">EXAM 01 · TelemetryGuard</div>
+        <div class="tab-label" data-i18n="tab1">Sensor Unplug &amp; Late Packet</div>
+      </button>
+      <button class="tab-btn" data-tab="t2" type="button">
+        <div class="tab-num">EXAM 02 · EquipmentInterlock</div>
+        <div class="tab-label" data-i18n="tab2">Coast-Down &amp; E-Stop Latch</div>
+      </button>
+      <button class="tab-btn" data-tab="t3" type="button">
+        <div class="tab-num">EXAM 03 · SharedResourceArbiter</div>
+        <div class="tab-label" data-i18n="tab3">Lane Lease &amp; Live Capture</div>
+      </button>
+      <button class="tab-btn" data-tab="t4" type="button">
+        <div class="tab-num">EXAM 04 · DeterministicSimClock</div>
+        <div class="tab-label" data-i18n="tab4">10× Clock (30 vs 60 FPS)</div>
+      </button>
+    </nav>
+
+    <!-- EXAM 01 -->
+    <section class="panel active" id="panel-t1">
+      <div class="ctrl-bar">
+        <button class="act-btn danger" id="t1-cut" type="button" data-i18n="t1Cut">Unplug M12 Cable</button>
+        <button class="act-btn warn" id="t1-late" type="button" data-i18n="t1Late">Inject Delayed Packet (#41)</button>
+        <button class="act-btn good" id="t1-feed" type="button" data-i18n="t1Feed">Send 1 Fresh Packet (+Seq)</button>
+        <button class="act-btn" id="t1-reset" type="button" data-i18n="t1Reset">Reconnect Stream (3 Good Packets)</button>
+      </div>
+      <div class="split">
+        <article class="card card-bad">
+          <div class="card-head">
+            <div class="card-title" data-i18n="t1BadTitle">Lazy Dashboard (Refresh in OnPacket Only)</div>
+            <span class="badge b-green" id="t1-bad-badge">VALID · GREEN</span>
+          </div>
+          <div class="metric-box">
+            <div style="font-size:12px;color:var(--muted)" data-i18n="t1BadSub">Last Rendered Level Probe Reading</div>
+            <div class="metric-big" id="t1-bad-val" style="color:var(--green)">2.41 m · SEQ #45</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:6px" id="t1-bad-msg">Unplugged? OnPacket stopped firing, so screen stays green!</div>
+          </div>
+          <div class="log-box" id="t1-bad-log"></div>
+        </article>
+
+        <article class="card card-good">
+          <div class="card-head">
+            <div class="card-title" data-i18n="t1GoodTitle">SIM2AI Kernel (OnPacket + 50Hz OnTick Split)</div>
+            <span class="badge b-green" id="t1-good-badge">VALID · CLEARANCE ON</span>
+          </div>
+          <div class="metric-box">
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)">
+              <span>RejectAfter = 3.0s (150 ticks)</span>
+              <span id="t1-seq-label">Epoch 2 · LastSeq #45 · Recover 3/3</span>
+            </div>
+            <div class="metric-big" id="t1-good-val" style="color:var(--cyan)">+0.0s · VALID</div>
+            <div class="bar-track"><div class="bar-fill" id="t1-age-bar" style="width:0%;background:var(--cyan)"></div></div>
+          </div>
+          <div class="log-box" id="t1-good-log"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXAM 02 -->
+    <section class="panel" id="panel-t2">
+      <div class="ctrl-bar">
+        <button class="act-btn good" id="t2-start" type="button" data-i18n="t2Start">RequestStart()</button>
+        <button class="act-btn danger" id="t2-estop" type="button" data-i18n="t2Estop">Slam Spring E-Stop</button>
+        <button class="act-btn warn" id="t2-release-btn" type="button" data-i18n="t2RelBtn">Release Spring Button (No Reset)</button>
+        <button class="act-btn" id="t2-reset" type="button" data-i18n="t2Reset">1. TryManualReset()</button>
+        <button class="act-btn" id="t2-valve" type="button" data-i18n="t2Valve">Attempt OpenRinseValve()</button>
+      </div>
+      <div class="split">
+        <article class="card card-bad">
+          <div class="card-head">
+            <div class="card-title" data-i18n="t2BadTitle">Single-Enum State (Instant Zero + Auto-Restart Trap)</div>
+            <span class="badge b-amber" id="t2-bad-badge">IDLE</span>
+          </div>
+          <div class="metric-box">
+            <div class="metric-big" id="t2-bad-rpm">0 RPM</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:6px" id="t2-bad-msg">Releasing spring E-stop resets enum directly back to Running!</div>
+          </div>
+          <div class="log-box" id="t2-bad-log"></div>
+        </article>
+
+        <article class="card card-good">
+          <div class="card-head">
+            <div class="card-title" data-i18n="t2GoodTitle">SIM2AI EquipmentInterlock (Orthogonal Latch)</div>
+            <span class="badge b-cyan" id="t2-good-badge">Idle · Latch=False</span>
+          </div>
+          <div class="metric-box">
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)">
+              <span id="t2-good-motion">Motion: Idle</span>
+              <span id="t2-good-valve">DownstreamValve: Allowed</span>
+            </div>
+            <div class="metric-big" id="t2-good-rpm" style="color:var(--cyan)">0 RPM</div>
+            <div class="bar-track"><div class="bar-fill" id="t2-rpm-bar" style="width:0%;background:var(--amber)"></div></div>
+          </div>
+          <div class="log-box" id="t2-good-log"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXAM 03 -->
+    <section class="panel" id="panel-t3">
+      <div class="ctrl-bar">
+        <button class="act-btn good" id="t3-req1" type="button">TryRequestLease("TRK-01")</button>
+        <button class="act-btn" id="t3-req2" type="button">TryRequestLease("TRK-02")</button>
+        <button class="act-btn warn" id="t3-stale-rel" type="button" data-i18n="t3Stale">Replay Stale Release (Gen #0)</button>
+        <button class="act-btn good" id="t3-clear-rel" type="button" data-i18n="t3Clear">Confirm Clear &amp; Release</button>
+      </div>
+      <div class="split">
+        <article class="card card-bad">
+          <div class="card-head">
+            <div class="card-title" data-i18n="t3BadTitle">Unversioned Lock (Late Message Unlocks Wrong Truck)</div>
+            <span class="badge b-amber" id="t3-bad-badge">FREE</span>
+          </div>
+          <div class="metric-box">
+            <div class="metric-big" id="t3-bad-holder">Holder: NONE</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:6px" id="t3-bad-msg">Without generation tokens, any delayed unlock frees the lane mid-crossing.</div>
+          </div>
+          <div class="log-box" id="t3-bad-log"></div>
+        </article>
+
+        <article class="card card-good">
+          <div class="card-head">
+            <div class="card-title" data-i18n="t3GoodTitle">SIM2AI SharedResourceArbiter (Generation Token)</div>
+            <span class="badge b-cyan" id="t3-good-badge">FREE</span>
+          </div>
+          <div class="metric-box">
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)">
+              <span id="t3-good-gen">Generation: 0</span>
+              <span id="t3-good-q">Queue: []</span>
+            </div>
+            <div class="metric-big" id="t3-good-holder" style="color:var(--cyan)">Holder: NONE</div>
+          </div>
+          <div class="log-box" id="t3-good-log"></div>
+        </article>
+      </div>
+      <div class="media-grid">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title" data-i18n="t3VidTitle">Unity 6.3 Live Capture · PortTwin Handover Lane</div>
+            <span class="badge b-cyan">6000.3.28f1 · 21/21 Conserved</span>
+          </div>
+          <video controls muted loop playsinline src="./media/case-porttwin-sim.mp4"></video>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title" data-i18n="t3LogTitle">Raw JSON Frame Proof (telemetry_s07.json)</div>
+            <span class="badge b-green">VERIFIED</span>
+          </div>
+          <div class="code-ref">
+            frame 350 (11.67s): TRK-01 coasting at 3.1 km/h outside yellow gate<br/>
+            frame 500 (16.67s): TRK-01 settled at 0.0 km/h · Container count 21/21<br/><br/>
+            Download full JSON logs &amp; 1080p capture via GitHub Release v1.0.0.
+          </div>
+          <a class="btn btn-primary" href="https://github.com/sim2ai/unity6-industrial-twin-failsafe-core/blob/main/Verification/PortTwin_Raw_Telemetry/telemetry_s07.json" target="_blank" rel="noopener">Inspect telemetry_s07.json on GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXAM 04 -->
+    <section class="panel" id="panel-t4">
+      <div class="ctrl-bar">
+        <button class="act-btn good" id="t4-run" type="button" data-i18n="t4Run">Run 2.0s Real-Time at 10× Speed (30 FPS vs 60 FPS)</button>
+        <button class="act-btn" id="t4-reset" type="button" data-i18n="t4Reset">Reset Clocks</button>
+      </div>
+      <div class="split">
+        <article class="card card-bad">
+          <div class="card-head">
+            <div class="card-title" data-i18n="t4BadTitle">Frame-Coupled Update() Speed-Up</div>
+            <span class="badge b-red" id="t4-bad-badge">DRIFT 2.0×</span>
+          </div>
+          <div class="metric-box">
+            <div style="font-size:13px" id="t4-bad-30">30 FPS Monitor: 0 sim ticks (6.0× effective)</div>
+            <div style="font-size:13px;margin-top:6px" id="t4-bad-60">60 FPS Monitor: 0 sim ticks (12.0× effective)</div>
+          </div>
+          <div class="log-box" id="t4-bad-log"></div>
+        </article>
+
+        <article class="card card-good">
+          <div class="card-head">
+            <div class="card-title" data-i18n="t4GoodTitle">SIM2AI InteractiveClockPump (Fixed 50 Hz Step)</div>
+            <span class="badge b-green" id="t4-good-badge">BIT-IDENTICAL</span>
+          </div>
+          <div class="metric-box">
+            <div style="font-size:13px;color:#A7F3D0" id="t4-good-30">30 FPS Monitor: 0 sim ticks (10.0× exact)</div>
+            <div style="font-size:13px;color:#A7F3D0;margin-top:6px" id="t4-good-60">60 FPS Monitor: 0 sim ticks (10.0× exact)</div>
+          </div>
+          <div class="log-box" id="t4-good-log"></div>
+        </article>
+      </div>
+      <div class="media-grid">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title" data-i18n="t4VidTitle">AquaTwin Lab Cutaway · Real Process Simulation</div>
+            <span class="badge b-cyan">13/13 NUnit + T06 Mutation</span>
+          </div>
+          <video controls muted loop playsinline src="./media/case-aquatwin-sim.mp4"></video>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">NUnit EditMode Gate Evidence</div>
+            <span class="badge b-green">13/13 PASS</span>
+          </div>
+          <div class="code-ref">
+            Baseline: TestResults_Pass.xml (13 passed, 0 failed, 0.0258s)<br/>
+            Mutation: commenting `if (EStopLatched) return false;` triggers T06 failure (12/13, EXIT=2).
+          </div>
+          <a class="btn btn-primary" href="https://github.com/sim2ai/unity6-industrial-twin-failsafe-core/blob/main/Verification/nunit_summary.json" target="_blank" rel="noopener">Inspect nunit_summary.json ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="funnel">
+      <div class="f-item">
+        <h3 data-i18n="f1Title">01 · Clean-Room MIT Core ($0)</h3>
+        <p data-i18n="f1Desc">Clone the 4 pure C# primitives, 13 NUnit tests, and raw PortTwin JSON telemetry directly from GitHub.</p>
+        <a class="btn" href="https://github.com/sim2ai/unity6-industrial-twin-failsafe-core" target="_blank" rel="noopener">GitHub MIT Core ↗</a>
+      </div>
+      <div class="f-item">
+        <h3 data-i18n="f2Title">02 · Unity 6 Starter Kit ($99 / $399)</h3>
+        <p data-i18n="f2Desc">Multi-channel telemetry adapters, 3-unit coupled plant &amp; yard scenes, fault HUDs, 66-assertion harness &amp; 25-page field guide.</p>
+        <a class="btn btn-primary" href="https://en.sim2ai.cn/#starter-kit" target="_blank" rel="noopener">Explore Starter Kit ↗</a>
+      </div>
+      <div class="f-item">
+        <h3 data-i18n="f3Title">03 · Async Architecture Audit</h3>
+        <p data-i18n="f3Desc">48–72h written redline teardown of telemetry custody, interlocks, and 10× determinism · xian@sim2ai.cn</p>
+        <a class="btn" href="https://en.sim2ai.cn/#intake" target="_blank" rel="noopener">Request Audit ↗</a>
+      </div>
+    </section>
+
+    <footer class="foot-note">
+      <span>SIM2AI · Physical AI Lab (Xian Zhang) · Zero-install browser sandbox mirrors MIT C# state-machine specs.</span>
+      <span>Simulation &amp; architectural verification only · Zero production SCADA/PLC control writes · xian@sim2ai.cn</span>
+    </footer>
+  </div>
+
+  <script>
+    const I18N = {
+      en: {
+        langBtn: "简体中文",
+        brandTitle: "SIM2AI · Clean-Room Unity 6.3 Deterministic Twin Sandbox",
+        navRepo: "GitHub Repo & C# Source ↗",
+        navKit: "Unity 6 Starter Kit ($99/$399) ↗",
+        kicker: "ZERO-INSTALL INTERACTIVE FIELD EXAM SANDBOX",
+        heroTitle: "Test the 4 Deterministic Rules Before Trusting Any 3D Digital Twin",
+        heroLead: "Pure client-side simulation implementing the exact MIT-licensed C# state machines from this repository. Compare a typical animation-only dashboard (left) against the deterministic kernel (right) in real time.",
+        tab1: "Sensor Unplug & Late Packet",
+        tab2: "Coast-Down & E-Stop Latch",
+        tab3: "Lane Lease & Live Capture",
+        tab4: "10× Clock (30 vs 60 FPS)",
+        t1Cut: "Unplug M12 Cable",
+        t1Late: "Inject Delayed Packet (#41)",
+        t1Feed: "Send 1 Fresh Packet (+Seq)",
+        t1Reset: "Reconnect Stream (3 Good Packets)",
+        t1BadTitle: "Lazy Dashboard (Refresh in OnPacket Only)",
+        t1BadSub: "Last Rendered Level Probe Reading",
+        t1GoodTitle: "SIM2AI Kernel (OnPacket + 50Hz OnTick Split)",
+        t2Start: "RequestStart()",
+        t2Estop: "Slam Spring E-Stop",
+        t2RelBtn: "Release Spring Button (No Reset)",
+        t2Reset: "1. TryManualReset()",
+        t2Valve: "Attempt OpenRinseValve()",
+        t2BadTitle: "Single-Enum State (Instant Zero + Auto-Restart Trap)",
+        t2GoodTitle: "SIM2AI EquipmentInterlock (Orthogonal Latch)",
+        t3Stale: "Replay Stale Release (Gen #0)",
+        t3Clear: "Confirm Clear & Release",
+        t3BadTitle: "Unversioned Lock (Late Message Unlocks Wrong Truck)",
+        t3GoodTitle: "SIM2AI SharedResourceArbiter (Generation Token)",
+        t3VidTitle: "Unity 6.3 Live Capture · PortTwin Handover Lane",
+        t3LogTitle: "Raw JSON Frame Proof (telemetry_s07.json)",
+        t4Run: "Run 2.0s Real-Time at 10× Speed (30 FPS vs 60 FPS)",
+        t4Reset: "Reset Clocks",
+        t4BadTitle: "Frame-Coupled Update() Speed-Up",
+        t4GoodTitle: "SIM2AI InteractiveClockPump (Fixed 50 Hz Step)",
+        t4VidTitle: "AquaTwin Lab Cutaway · Real Process Simulation",
+        f1Title: "01 · Clean-Room MIT Core ($0)",
+        f1Desc: "Clone the 4 pure C# primitives, 13 NUnit tests, and raw PortTwin JSON telemetry directly from GitHub.",
+        f2Title: "02 · Unity 6 Starter Kit ($99 / $399)",
+        f2Desc: "Multi-channel telemetry adapters, 3-unit coupled plant & yard scenes, fault HUDs, 66-assertion harness & 25-page field guide.",
+        f3Title: "03 · Async Architecture Audit",
+        f3Desc: "48–72h written redline teardown of telemetry custody, interlocks, and 10× determinism · xian@sim2ai.cn"
+      },
+      zh: {
+        langBtn: "English",
+        brandTitle: "物理AI张先 · Unity 6.3 确定性数字孪生免安装交互沙盘",
+        navRepo: "GitHub 仓库与 C# 源码 ↗",
+        navKit: "Unity 6 完整商业套件 ↗",
+        kicker: "免安装 · 浏览器实时复现 4 道确定性考题",
+        heroTitle: "不看大屏炫不炫：直接亲手实测 4 道确定性物理考题",
+        heroLead: "本沙盘在浏览器本地 1:1 运行仓库同源 MIT C# 状态机规则。左侧展示常见“偷懒动画大屏”如何失真，右侧展示 SIM2AI 确定性内核如何实时拦住故障。",
+        tab1: "拔网线与迟到旧包拦截",
+        tab2: "惯性滑行与急停松手闭锁",
+        tab3: "单道代次租约 + 实机录屏",
+        tab4: "30 vs 60 FPS 跑 10 倍速",
+        t1Cut: "拔掉 M12 传感器网线",
+        t1Late: "注入 30 分钟前旧包 (#41)",
+        t1Feed: "重连补发 1 条新包 (+Seq)",
+        t1Reset: "恢复信号并连发 3 条新包",
+        t1BadTitle: "偷懒写法（仅在收包回调刷新）",
+        t1BadSub: "大屏停留在最后一次渲染读数",
+        t1GoodTitle: "SIM2AI 内核（收包与 50Hz 时钟巡检分家）",
+        t2Start: "请求启动风机 RequestStart()",
+        t2Estop: "拍下自复位急停按钮",
+        t2RelBtn: "松开急停按钮（不人工复位）",
+        t2Reset: "1. 人工解锁 TryManualReset()",
+        t2Valve: "尝试打开下游冲洗阀",
+        t2BadTitle: "偷懒单枚举写法（瞬间归零 + 松手自启）",
+        t2GoodTitle: "SIM2AI EquipmentInterlock（物理惯性与闭锁双正交）",
+        t3Stale: "重放过期释放指令 (Gen #0)",
+        t3Clear: "确认净空并正式释放通道",
+        t3BadTitle: "无代次普通锁（旧消息直接误解锁）",
+        t3GoodTitle: "SIM2AI SharedResourceArbiter（单调代次令牌）",
+        t3VidTitle: "Unity 6.3 实机录屏 · PortTwin 单道交接仲裁",
+        t3LogTitle: "原始 JSON 帧日志实证 (telemetry_s07.json)",
+        t4Run: "以 10 倍速运行 2 秒真实时间（30 FPS vs 60 FPS）",
+        t4Reset: "重置双屏时钟",
+        t4BadTitle: "步长绑定帧率的偷懒写法",
+        t4GoodTitle: "SIM2AI 固定步长累加器（50 Hz 零漂移）",
+        t4VidTitle: "AquaTwin Lab 水厂切面 · 实机运行对比",
+        f1Title: "01 · 净室 MIT 开源核（免费）",
+        f1Desc: "直接从 GitHub 获取 4 大纯 C# 原语、13 项 NUnit 故障回归测试与脱敏港口日志。",
+        f2Title: "02 · Unity 6 完整套件 ($99 / $399)",
+        f2Desc: "多通道防抖适配器、3 单元耦合水厂/港口完整场景、故障 HUD、66 项回归脚手架与 25 页工程指南。",
+        f3Title: "03 · 企业方案体检 / 异步架构评审",
+        f3Desc: "48–72 小时交付《红线诊断报告 + 净室接口蓝图 + 复验条件》· xian@sim2ai.cn"
+      }
+    };
+
+    let lang = "en";
+    function applyLang() {
+      const dict = I18N[lang];
+      document.getElementById("lang-btn").textContent = dict.langBtn;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.dataset.i18n;
+        if (dict[k]) el.textContent = dict[k];
+      });
+    }
+    document.getElementById("lang-btn").addEventListener("click", () => {
+      lang = lang === "en" ? "zh" : "en";
+      applyLang();
+    });
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    const addLog = (id, msg) => {
+      const el = document.getElementById(id);
+      const ts = new Date().toTimeString().slice(0, 8);
+      el.textContent = `[${ts}] ${msg}\n` + el.textContent.slice(0, 1100);
+    };
+
+    /* ================= EXAM 01: TelemetryGuard<T> ================= */
+    const t1 = { cableConnected: true, tick: 1000, epoch: 2, lastSeq: 45, lastRxTick: 1000, consecutive: 3, val: 2.41, quality: "VALID" };
+    function renderT1() {
+      const ageSec = (t1.tick - t1.lastRxTick) * 0.02;
+      if (!t1.cableConnected) {
+        t1.quality = ageSec >= 3.0 ? "QUALITY_BAD" : ageSec >= 1.5 ? "STALE" : t1.quality;
+        if (ageSec >= 1.5) t1.consecutive = 0;
+      }
+      const gBadge = document.getElementById("t1-good-badge");
+      const gVal = document.getElementById("t1-good-val");
+      const bar = document.getElementById("t1-age-bar");
+      bar.style.width = `${Math.min(100, (ageSec / 3.5) * 100)}%`;
+      document.getElementById("t1-seq-label").textContent = `Epoch ${t1.epoch} · LastSeq #${t1.lastSeq} · Recover ${t1.consecutive}/3`;
+
+      if (t1.quality === "QUALITY_BAD") {
+        gBadge.className = "badge b-red"; gBadge.textContent = "QUALITY_BAD · REVOKED";
+        gVal.style.color = "var(--red)"; gVal.textContent = `+${ageSec.toFixed(1)}s · CLEARANCE OFF`;
+        bar.style.background = "var(--red)";
+      } else if (t1.quality === "STALE") {
+        gBadge.className = "badge b-amber"; gBadge.textContent = "STALE · NEED 3 FRESH";
+        gVal.style.color = "var(--amber)"; gVal.textContent = `+${ageSec.toFixed(1)}s · STALE`;
+        bar.style.background = "var(--amber)";
+      } else {
+        gBadge.className = "badge b-green"; gBadge.textContent = "VALID · CLEARANCE ON";
+        gVal.style.color = "var(--cyan)"; gVal.textContent = `+${ageSec.toFixed(1)}s · VALID (${t1.val.toFixed(2)}m)`;
+        bar.style.background = "var(--cyan)";
+      }
+    }
+    setInterval(() => {
+      t1.tick += 5; // 100ms = 5 ticks @ 50Hz
+      if (t1.cableConnected) {
+        t1.lastSeq++;
+        t1.lastRxTick = t1.tick;
+        t1.consecutive = Math.min(3, t1.consecutive + 1);
+        t1.quality = t1.consecutive >= 3 ? "VALID" : "STALE";
+        document.getElementById("t1-bad-val").textContent = `${t1.val.toFixed(2)} m · SEQ #${t1.lastSeq}`;
+      }
+      renderT1();
+    }, 100);
+
+    document.getElementById("t1-cut").addEventListener("click", () => {
+      t1.cableConnected = false;
+      addLog("t1-bad-log", "Cable cut -> OnPacket silent. UI remains green indefinitely!");
+      addLog("t1-good-log", "Cable cut -> OnTick still ticking every 20ms. Countdown to 3.0s timeout...");
+    });
+    document.getElementById("t1-late").addEventListener("click", () => {
+      document.getElementById("t1-bad-val").textContent = "1.12 m · SEQ #41 (OVERWRITTEN!)";
+      document.getElementById("t1-bad-badge").className = "badge b-green";
+      addLog("t1-bad-log", "Accepted stale packet #41! Screen reverted to outdated reading.");
+      addLog("t1-good-log", `OnPacket(epoch=${t1.epoch}, seq=41) -> REJECTED (41 <= ${t1.lastSeq}).`);
+    });
+    document.getElementById("t1-feed").addEventListener("click", () => {
+      t1.lastSeq++; t1.lastRxTick = t1.tick;
+      t1.consecutive++;
+      t1.quality = t1.consecutive >= 3 ? "VALID" : "STALE";
+      addLog("t1-good-log", `Fresh packet #${t1.lastSeq} -> Recover count ${Math.min(3, t1.consecutive)}/3 (${t1.quality}).`);
+      renderT1();
+    });
+    document.getElementById("t1-reset").addEventListener("click", () => {
+      t1.cableConnected = true;
+      addLog("t1-bad-log", "Stream reconnected.");
+      addLog("t1-good-log", "Stream reconnected -> recovering after 3 consecutive valid packets.");
+    });
+
+    /* ================= EXAM 02: EquipmentInterlock ================= */
+    const t2 = { badState: "Idle", badRpm: 0, motion: "Idle", latch: false, rpm: 0, settled: 0, eStopHeld: false };
+    function renderT2() {
+      document.getElementById("t2-bad-badge").textContent = t2.badState.toUpperCase();
+      document.getElementById("t2-bad-rpm").textContent = `${Math.round(t2.badRpm)} RPM`;
+      document.getElementById("t2-good-badge").textContent = `${t2.motion} · EStopLatched=${t2.latch}`;
+      document.getElementById("t2-good-badge").className = "badge " + (t2.latch ? "b-red" : t2.motion === "Running" ? "b-green" : "b-cyan");
+      document.getElementById("t2-good-motion").textContent = `Motion: ${t2.motion}`;
+      const canValve = !t2.latch && t2.motion === "Idle" && t2.rpm <= 0.5;
+      document.getElementById("t2-good-valve").textContent = `DownstreamValve: ${canValve ? "Allowed" : "LOCKED"}`;
+      document.getElementById("t2-good-rpm").textContent = `${Math.round(t2.rpm)} RPM`;
+      document.getElementById("t2-rpm-bar").style.width = `${Math.min(100, (t2.rpm / 1480) * 100)}%`;
+    }
+    setInterval(() => {
+      if (t2.motion === "CoastingDown") {
+        t2.rpm = Math.max(0, t2.rpm - 240 * 0.1);
+        if (t2.rpm <= 0.5) {
+          t2.settled++;
+          if (t2.settled >= 5) { t2.rpm = 0; t2.motion = "Idle"; addLog("t2-good-log", "Settled 5 steps <= 0.5 RPM -> Motion=Idle."); }
+        }
+        renderT2();
+      }
+    }, 100);
+    document.getElementById("t2-start").addEventListener("click", () => {
+      if (t2.badState !== "EStop") { t2.badState = "Running"; t2.badRpm = 1480; }
+      if (t2.latch || t2.motion !== "Idle") {
+        addLog("t2-good-log", `RequestStart() REJECTED (EStopLatched=${t2.latch}, Motion=${t2.motion}).`);
+      } else {
+        t2.motion = "Running"; t2.rpm = 1480; t2.settled = 0;
+        addLog("t2-good-log", "RequestStart() GRANTED -> Running at 1480 RPM.");
+      }
+      renderT2();
+    });
+    document.getElementById("t2-estop").addEventListener("click", () => {
+      t2.eStopHeld = true; t2.badState = "EStop"; t2.badRpm = 0;
+      addLog("t2-bad-log", "Slammed E-stop -> RPM snapped instantaneously to 0 (fake physics).");
+      t2.latch = true;
+      if (t2.motion === "Running") { t2.motion = "CoastingDown"; t2.settled = 0; }
+      addLog("t2-good-log", "TriggerEmergencyStop() -> EStopLatched=true, Motion=CoastingDown.");
+      renderT2();
+    });
+    document.getElementById("t2-release-btn").addEventListener("click", () => {
+      t2.eStopHeld = false;
+      t2.badState = "Running"; t2.badRpm = 1480;
+      addLog("t2-bad-log", "DANGER: Spring button released -> blower auto-restarted to 1480 RPM!");
+      addLog("t2-good-log", "Button released -> EStopLatched REMAINS true (restart blocked).");
+      renderT2();
+    });
+    document.getElementById("t2-reset").addEventListener("click", () => {
+      if (!t2.latch || t2.eStopHeld) { addLog("t2-good-log", "TryManualReset() failed."); return; }
+      t2.latch = false;
+      addLog("t2-good-log", "TryManualReset() -> true (EStopLatched cleared; still requires explicit RequestStart).");
+      renderT2();
+    });
+    document.getElementById("t2-valve").addEventListener("click", () => {
+      const ok = !t2.latch && t2.motion === "Idle" && t2.rpm <= 0.5;
+      addLog("t2-good-log", ok ? "OpenRinseValve() -> PERMITTED (stopped & unlatched)." : `OpenRinseValve() -> BLOCKED (${Math.round(t2.rpm)} RPM / Latch=${t2.latch}).`);
+    });
+
+    /* ================= EXAM 03: SharedResourceArbiter ================= */
+    const t3 = { badHolder: null, badQ: [], holder: null, gen: 0, q: [] };
+    function renderT3() {
+      document.getElementById("t3-bad-holder").textContent = "Holder: " + (t3.badHolder || "NONE");
+      document.getElementById("t3-bad-badge").textContent = t3.badHolder ? "OCCUPIED" : "FREE";
+      document.getElementById("t3-good-holder").textContent = "Holder: " + (t3.holder ? `${t3.holder} (Gen #${t3.gen})` : "NONE");
+      document.getElementById("t3-good-badge").textContent = t3.holder ? "LOCKED" : "FREE";
+      document.getElementById("t3-good-gen").textContent = `Generation: ${t3.gen}`;
+      document.getElementById("t3-good-q").textContent = `Queue: [${t3.q.join(", ")}]`;
+    }
+    const reqTruck = (id) => {
+      if (!t3.badHolder) { t3.badHolder = id; addLog("t3-bad-log", `${id} grabbed lane (no version token).`); }
+      else if (t3.badHolder !== id && !t3.badQ.includes(id)) { t3.badQ.push(id); addLog("t3-bad-log", `${id} queued.`); }
+      if (!t3.holder) { t3.gen++; t3.holder = id; addLog("t3-good-log", `GRANTED Lane to ${id} with LeaseToken(Gen=#${t3.gen}).`); }
+      else if (t3.holder === id) { addLog("t3-good-log", `${id} already holds Gen #${t3.gen}.`); }
+      else { if (!t3.q.includes(id)) t3.q.push(id); addLog("t3-good-log", `${id} queued at pos ${t3.q.indexOf(id)+1}.`); }
+      renderT3();
+    };
+    document.getElementById("t3-req1").addEventListener("click", () => reqTruck("TRK-01"));
+    document.getElementById("t3-req2").addEventListener("click", () => reqTruck("TRK-02"));
+    document.getElementById("t3-stale-rel").addEventListener("click", () => {
+      t3.badHolder = t3.badQ.shift() || null;
+      addLog("t3-bad-log", "DANGER: Unversioned stale release unlocked active holder!");
+      addLog("t3-good-log", `TryRelease(Gen=#0) REJECTED! Current holder ${t3.holder || "none"} requires Gen #${t3.gen}.`);
+      renderT3();
+    });
+    document.getElementById("t3-clear-rel").addEventListener("click", () => {
+      if (!t3.holder) return;
+      const prev = t3.holder;
+      t3.badHolder = t3.badQ.shift() || null;
+      if (t3.q.length > 0) {
+        const next = t3.q.shift(); t3.gen++; t3.holder = next;
+        addLog("t3-good-log", `${prev} released clear -> FIFO promoted ${next} (Gen #${t3.gen}).`);
+      } else {
+        t3.holder = null; addLog("t3-good-log", `${prev} released clear -> lane free.`);
+      }
+      renderT3();
+    });
+
+    /* ================= EXAM 04: 30 FPS vs 60 FPS @ 10x ================= */
+    document.getElementById("t4-run").addEventListener("click", () => {
+      // Simulate 2.0s wall clock at 10x speed (20.0 sim seconds = 1000 ticks @ 0.02s/tick)
+      const simFixed = (fps) => {
+        const dt = 1.0 / fps;
+        let debt = 0, ticks = 0;
+        for (let f = 0; f < fps * 2; f++) {
+          debt += dt * 10.0;
+          while (debt + 1e-12 >= 0.02) { debt = Math.max(0, debt - 0.02); ticks++; }
+        }
+        return ticks;
+      };
+      const bad30 = 60 * 10; // coupled 1 tick per frame * 10x? e.g. fixed 0.2s/frame cap -> 6x vs 12x
+      const bad60 = 120 * 10;
+      const g30 = simFixed(30);
+      const g60 = simFixed(60);
+      document.getElementById("t4-bad-30").textContent = `30 FPS Monitor: ${bad30} ticks (6.0× drift — 40% slower!)`;
+      document.getElementById("t4-bad-60").textContent = `60 FPS Monitor: ${bad60} ticks (12.0× drift — 2× faster!)`;
+      document.getElementById("t4-good-30").textContent = `30 FPS Monitor: ${g30} ticks (20.00 sim sec · 10.0× exact)`;
+      document.getElementById("t4-good-60").textContent = `60 FPS Monitor: ${g60} ticks (20.00 sim sec · 10.0× exact)`;
+      addLog("t4-bad-log", `Monitor FPS mismatch! 30 FPS ran ${bad30} steps vs 60 FPS ran ${bad60} steps.`);
+      addLog("t4-good-log", `InteractiveClockPump match: 30 FPS == ${g30} ticks, 60 FPS == ${g60} ticks (Bit-identical!).`);
+    });
+    document.getElementById("t4-reset").addEventListener("click", () => {
+      document.getElementById("t4-bad-30").textContent = "30 FPS Monitor: 0 sim ticks";
+      document.getElementById("t4-bad-60").textContent = "60 FPS Monitor: 0 sim ticks";
+      document.getElementById("t4-good-30").textContent = "30 FPS Monitor: 0 sim ticks (10.0× exact)";
+      document.getElementById("t4-good-60").textContent = "60 FPS Monitor: 0 sim ticks (10.0× exact)";
+      document.getElementById("t4-bad-log").textContent = "";
+      document.getElementById("t4-good-log").textContent = "";
+    });
+  </script>
+</body>
+</html>

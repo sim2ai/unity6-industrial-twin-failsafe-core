@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="13" result="Passed" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-10 06:13:50Z" end-time="2026-12-10 06:13:50Z" duration="0.0257825">
+  <test-suite type="TestSuite" id="1000" name="03_净室MIT核_Unity6工程" fullname="03_净室MIT核_Unity6工程" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-10 06:13:50Z" end-time="2026-12-10 06:13:50Z" duration="0.025783" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1015" name="PhysicalAILab.DeterministicTwin.Tests.EditMode.dll" fullname="<repo-root>/Library/ScriptAssemblies/PhysicalAILab.DeterministicTwin.Tests.EditMode.dll" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-10 06:13:50Z" end-time="2026-12-10 06:13:50Z" duration="0.021954" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="12599" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1016" name="PhysicalAILab" fullname="PhysicalAILab" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-10 06:13:50Z" end-time="2026-12-10 06:13:50Z" duration="0.021797" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1017" name="DeterministicTwin" fullname="PhysicalAILab.DeterministicTwin" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-10 06:13:50Z" end-time="2026-12-10 06:13:50Z" duration="0.021760" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1018" name="Tests" fullname="PhysicalAILab.DeterministicTwin.Tests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-10 06:13:50Z" end-time="2026-12-10 06:13:50Z" duration="0.021698" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1001" name="DeterministicTwinFaultTests" fullname="PhysicalAILab.DeterministicTwin.Tests.DeterministicTwinFaultTests" classname="PhysicalAILab.DeterministicTwin.Tests.DeterministicTwinFaultTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-10 06:13:50Z" end-time="2026-12-10 06:13:50Z" duration="0.021280" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1002" name="T01_DisconnectWithoutPackets_OnTickFlagsQualityBadAndRevokesClearance" fullname="PhysicalAILab.DeterministicTwin.Tests.DeterministicTwinFaultTests.T01_DisconnectWithoutPackets_OnTickFlagsQualityBadAndRevokesClearance" methodname="T01_DisconnectWithoutPackets_OnTickFlagsQualityBadAndRevokesClearance" classname="PhysicalAILab.DeterministicTwin.Tests.DeterministicTwinFaultTests" runstate="Runnable" seed="543337685" result="Passed" start-time="2026-12-10 06:13:50Z" end-time="2026-12-10 06:13:50Z" duration="0.007932" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1003" name="T02_LateStalePacketAfterTimeout_CannotFlipQualityGreen" fullname="PhysicalAILab.DeterministicTwin.Tests.DeterministicTwinFaultTests.T02_LateStalePacketAfterTimeout_CannotFlipQualityGreen" methodname="T02_LateStalePacketAfterTimeout_CannotFlipQualityGreen" classname="PhysicalAILab.DeterministicTwin.Tests.DeterministicTwinFaultTests" runstate="Runnable" seed="1941863570" result="Passed" start-time="2026-12-10 06:13:50Z" end-time="2026-12-10 06:13:50Z" duration="0.000182" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1004" name="T03_OlderEpochPacket_IsRejectedEvenWithHighSequence" fullname="PhysicalAILab.DeterministicTwin.Tests.DeterministicTwinFaultTests.T03_OlderEpochPacket_IsRejectedEvenWithHighSequence" methodname="T03_OlderEpochPacket_IsRejectedEvenWithHighSequence" classname="PhysicalAILab.DeterministicTwin.Tests.DeterministicTwinFaultTests" runstate="Runnable" seed="1697111986" result="Passed" start-time="2026-12-10 06:13:50Z" end-time="2026-12-10 06:13:50Z" duration="0.000059" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1005" name="T04_BriefJitterRecovery_RequiresConsecutiveFreshPackets" fullname="PhysicalAILab.DeterministicTwin.Tests.DeterministicTwinFaultTests.T04_BriefJitterRecovery_RequiresConsecutiveFreshPackets" methodname="T04_BriefJitterRecovery_RequiresConsecutiveFreshPackets" classname="PhysicalAILab.DeterministicTwin.Tests.DeterministicTwinFaultTests" runstate="Runnable" seed="1700024571" result="Passed" start-time="2026-12-10 06:13:50Z" end-time="2026-12-10 06:13:50Z" duration="0.000089" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1006" name="T05_EStopAtHighSpeed_ContinuesCoastDownAndLocksRestart" fullname="PhysicalAILab.DeterministicTwin.Tests.DeterministicTwinFaultTests.T05_EStopAtHighSpeed_ContinuesCoastDownAndLocksRestart" methodname="T05_EStopAtHighSpeed_ContinuesCoastDownAndLocksRestart" classname="PhysicalAILab.DeterministicTwin.Tests.DeterministicTwinFaultTests" runstate="Runnable" seed="780000425" result="Passed" start-time="2026-12-10 06:13:50Z" end-time="2026-12-10 06:13:50Z" duration="0.000357" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1007" name="T06_ReleasingEStopWithoutManualReset_RejectsStartCommand" fullname="PhysicalAILab.DeterministicTwin.Tests.DeterministicTwinFaultTests.T06_ReleasingEStopWithoutManualReset_RejectsStartCommand" methodname="T06_ReleasingEStopWithoutManualReset_RejectsStartCommand" classname="PhysicalAILab.DeterministicTwin.Tests.DeterministicTwinFaultTests" runstate="Runnable" seed="1002176749" result="Passed" start-time="2026-12-10 06:13:50Z" end-time="2026-12-10 06:13:50Z" duration="0.000069" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1008" name="T07_ManualResetClearsLatchWithoutAutoRestarting" fullname="PhysicalAILab.DeterministicTwin.Tests.DeterministicTwinFaultTests.T07_ManualResetClearsLatchWithoutAutoRestarting" methodname="T07_ManualResetClearsLatchWithoutAutoRestarting" classname="PhysicalAILab.DeterministicTwin.Tests.DeterministicTwinFaultTests" runstate="Runnable" seed="1725344383" result="Passed" start-time="2026-12-10 06:13:50Z" end-time="2026-12-10 06:13:50Z" duration="0.000119" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1009" name="T08_CoastDown_BlocksDownstreamValveUntilSettledStepsComplete" fullname="PhysicalAILab.DeterministicTwin.Tests.DeterministicTwinFaultTests.T08_CoastDown_BlocksDownstreamValveUntilSettledStepsComplete" methodname="T08_CoastDown_BlocksDownstreamValveUntilSettledStepsComplete" classname="PhysicalAILab.DeterministicTwin.Tests.DeterministicTwinFaultTests" runstate="Runnable" seed="1956614572" result="Passed" start-time="2026-12-10 06:13:50Z" end-time="2026-12-10 06:13:50Z" duration="0.000084" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1010" name="T09_LateReleaseWithStaleGeneration_DoesNotUnlockCurrentHolder" fullname="PhysicalAILab.DeterministicTwin.Tests.DeterministicTwinFaultTests.T09_LateReleaseWithStaleGeneration_DoesNotUnlockCurrentHolder" methodname="T09_LateReleaseWithStaleGeneration_DoesNotUnlockCurrentHolder" classname="PhysicalAILab.DeterministicTwin.Tests.DeterministicTwinFaultTests" runstate="Runnable" seed="651829428" result="Passed" start-time="2026-12-10 06:13:50Z" end-time="2026-12-10 06:13:50Z" duration="0.002982" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1011" name="T10_ReleaseRejected_WhenZoneNotConfirmedClear" fullname="PhysicalAILab.DeterministicTwin.Tests.DeterministicTwinFaultTests.T10_ReleaseRejected_WhenZoneNotConfirmedClear" methodname="T10_ReleaseRejected_WhenZoneNotConfirmedClear" classname="PhysicalAILab.DeterministicTwin.Tests.DeterministicTwinFaultTests" runstate="Runnable" seed="1442564713" result="Passed" start-time="2026-12-10 06:13:50Z" end-time="2026-12-10 06:13:50Z" duration="0.000181" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1012" name="T11_DifferentUpdateStepCaps_ProduceIdenticalDiscreteGrantLogAtSameTick" fullname="PhysicalAILab.DeterministicTwin.Tests.DeterministicTwinFaultTests.T11_DifferentUpdateStepCaps_ProduceIdenticalDiscreteGrantLogAtSameTick" methodname="T11_DifferentUpdateStepCaps_ProduceIdenticalDiscreteGrantLogAtSameTick" classname="PhysicalAILab.DeterministicTwin.Tests.DeterministicTwinFaultTests" runstate="Runnable" seed="1234995073" result="Passed" start-time="2026-12-10 06:13:50Z" end-time="2026-12-10 06:13:50Z" duration="0.000970" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1013" name="T12_PumpBacklog_SetsWarningWithoutDroppingTicks" fullname="PhysicalAILab.DeterministicTwin.Tests.DeterministicTwinFaultTests.T12_PumpBacklog_SetsWarningWithoutDroppingTicks" methodname="T12_PumpBacklog_SetsWarningWithoutDroppingTicks" classname="PhysicalAILab.DeterministicTwin.Tests.DeterministicTwinFaultTests" runstate="Runnable" seed="1684282782" result="Passed" start-time="2026-12-10 06:13:50Z" end-time="2026-12-10 06:13:50Z" duration="0.000087" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1014" name="T13_PumpProfileScriptableObject_MatchesConfigBudget" fullname="PhysicalAILab.DeterministicTwin.Tests.DeterministicTwinFaultTests.T13_PumpProfileScriptableObject_MatchesConfigBudget" methodname="T13_PumpProfileScriptableObject_MatchesConfigBudget" classname="PhysicalAILab.DeterministicTwin.Tests.DeterministicTwinFaultTests" runstate="Runnable" seed="1951378000" result="Passed" start-time="2026-12-10 06:13:50Z" end-time="2026-12-10 06:13:50Z" duration="0.000262" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: <repo-root>/TestResults_Pass.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

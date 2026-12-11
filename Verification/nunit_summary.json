@@ -1,0 +1,151 @@
+{
+  "unityVersion": "6000.3.28f1",
+  "passRun": {
+    "total": 13,
+    "passed": 13,
+    "failed": 0,
+    "result": "Passed",
+    "duration": "0.0257825",
+    "cases": [
+      {
+        "name": "T01_DisconnectWithoutPackets_OnTickFlagsQualityBadAndRevokesClearance",
+        "result": "Passed",
+        "duration": "0.007932"
+      },
+      {
+        "name": "T02_LateStalePacketAfterTimeout_CannotFlipQualityGreen",
+        "result": "Passed",
+        "duration": "0.000182"
+      },
+      {
+        "name": "T03_OlderEpochPacket_IsRejectedEvenWithHighSequence",
+        "result": "Passed",
+        "duration": "0.000059"
+      },
+      {
+        "name": "T04_BriefJitterRecovery_RequiresConsecutiveFreshPackets",
+        "result": "Passed",
+        "duration": "0.000089"
+      },
+      {
+        "name": "T05_EStopAtHighSpeed_ContinuesCoastDownAndLocksRestart",
+        "result": "Passed",
+        "duration": "0.000357"
+      },
+      {
+        "name": "T06_ReleasingEStopWithoutManualReset_RejectsStartCommand",
+        "result": "Passed",
+        "duration": "0.000069"
+      },
+      {
+        "name": "T07_ManualResetClearsLatchWithoutAutoRestarting",
+        "result": "Passed",
+        "duration": "0.000119"
+      },
+      {
+        "name": "T08_CoastDown_BlocksDownstreamValveUntilSettledStepsComplete",
+        "result": "Passed",
+        "duration": "0.000084"
+      },
+      {
+        "name": "T09_LateReleaseWithStaleGeneration_DoesNotUnlockCurrentHolder",
+        "result": "Passed",
+        "duration": "0.002982"
+      },
+      {
+        "name": "T10_ReleaseRejected_WhenZoneNotConfirmedClear",
+        "result": "Passed",
+        "duration": "0.000181"
+      },
+      {
+        "name": "T11_DifferentUpdateStepCaps_ProduceIdenticalDiscreteGrantLogAtSameTick",
+        "result": "Passed",
+        "duration": "0.000970"
+      },
+      {
+        "name": "T12_PumpBacklog_SetsWarningWithoutDroppingTicks",
+        "result": "Passed",
+        "duration": "0.000087"
+      },
+      {
+        "name": "T13_PumpProfileScriptableObject_MatchesConfigBudget",
+        "result": "Passed",
+        "duration": "0.000262"
+      }
+    ]
+  },
+  "mutationFailRun": {
+    "total": 13,
+    "passed": 12,
+    "failed": 1,
+    "result": "Failed(Child)",
+    "duration": "0.0283412",
+    "cases": [
+      {
+        "name": "T01_DisconnectWithoutPackets_OnTickFlagsQualityBadAndRevokesClearance",
+        "result": "Passed",
+        "duration": "0.007693"
+      },
+      {
+        "name": "T02_LateStalePacketAfterTimeout_CannotFlipQualityGreen",
+        "result": "Passed",
+        "duration": "0.000164"
+      },
+      {
+        "name": "T03_OlderEpochPacket_IsRejectedEvenWithHighSequence",
+        "result": "Passed",
+        "duration": "0.000058"
+      },
+      {
+        "name": "T04_BriefJitterRecovery_RequiresConsecutiveFreshPackets",
+        "result": "Passed",
+        "duration": "0.000088"
+      },
+      {
+        "name": "T05_EStopAtHighSpeed_ContinuesCoastDownAndLocksRestart",
+        "result": "Passed",
+        "duration": "0.000258"
+      },
+      {
+        "name": "T06_ReleasingEStopWithoutManualReset_RejectsStartCommand",
+        "result": "Failed",
+        "duration": "0.005100"
+      },
+      {
+        "name": "T07_ManualResetClearsLatchWithoutAutoRestarting",
+        "result": "Passed",
+        "duration": "0.000192"
+      },
+      {
+        "name": "T08_CoastDown_BlocksDownstreamValveUntilSettledStepsComplete",
+        "result": "Passed",
+        "duration": "0.000082"
+      },
+      {
+        "name": "T09_LateReleaseWithStaleGeneration_DoesNotUnlockCurrentHolder",
+        "result": "Passed",
+        "duration": "0.002057"
+      },
+      {
+        "name": "T10_ReleaseRejected_WhenZoneNotConfirmedClear",
+        "result": "Passed",
+        "duration": "0.000077"
+      },
+      {
+        "name": "T11_DifferentUpdateStepCaps_ProduceIdenticalDiscreteGrantLogAtSameTick",
+        "result": "Passed",
+        "duration": "0.000882"
+      },
+      {
+        "name": "T12_PumpBacklog_SetsWarningWithoutDroppingTicks",
+        "result": "Passed",
+        "duration": "0.000083"
+      },
+      {
+        "name": "T13_PumpProfileScriptableObject_MatchesConfigBudget",
+        "result": "Passed",
+        "duration": "0.000265"
+      }
+    ]
+  }
+}
