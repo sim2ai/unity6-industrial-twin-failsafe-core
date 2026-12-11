@@ -512,7 +512,7 @@
       }
     };
 
-    let lang = "en";
+    let lang = (location.hostname === "sim2ai.cn" || location.hostname === "www.sim2ai.cn" || new URLSearchParams(location.search).get("lang") === "zh") ? "zh" : "en";
     function applyLang() {
       const dict = I18N[lang];
       document.getElementById("lang-btn").textContent = dict.langBtn;
@@ -521,6 +521,7 @@
         if (dict[k]) el.textContent = dict[k];
       });
     }
+    if (lang === "zh") applyLang();
     document.getElementById("lang-btn").addEventListener("click", () => {
       lang = lang === "en" ? "zh" : "en";
       applyLang();
