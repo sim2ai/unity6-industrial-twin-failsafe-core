@@ -1,0 +1,65 @@
+name: Deterministic Fault Gate CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  nunit-and-mutation-gate:
+    name: .NET 8 NUnit (13/13) & T06 Mutation Gate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Run 13 Deterministic Fault Tests (Expected 13/13 PASS)
+        run: |
+          dotnet test ci/DeterministicTwin.CI.Tests.csproj --configuration Release --verbosity normal
+
+      - name: Mutation Guard Proof (Remove EStopLatched Guard -> T06 Must Fail)
+        run: |
+          python3 - <<'PY'
+          p = "Assets/PhysicalAILab.DeterministicTwin/Runtime/EquipmentInterlock.cs"
+          s = open(p, encoding="utf-8").read()
+          target = "if (EStopLatched) return false;"
+          assert target in s, "Expected EStopLatched guard missing"
+          open(p, "w", encoding="utf-8").write(s.replace(target, "// MUTATION: if (EStopLatched) return false;", 1))
+          PY
+          set +e
+          dotnet test ci/DeterministicTwin.CI.Tests.csproj --configuration Release --no-restore --filter "FullyQualifiedName~T06_ReleasingEStopWithoutManualReset_RejectsStartCommand" --verbosity normal
+          TEST_EXIT=$?
+          git checkout -- Assets/PhysicalAILab.DeterministicTwin/Runtime/EquipmentInterlock.cs
+          if [ "$TEST_EXIT" -eq 0 ]; then
+            echo "ERROR: Mutation was NOT caught by T06!"
+            exit 1
+          fi
+          echo "MUTATION_CAUGHT_OK (T06 failed as expected, exit=$TEST_EXIT)"
+
+      - name: Validate UPM Manifest & Clean-Room Hygiene
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, re
+          pkg = json.loads(pathlib.Path("Assets/PhysicalAILab.DeterministicTwin/package.json").read_text(encoding="utf-8"))
+          for k in ("name", "version", "displayName", "unity", "license"):
+              assert pkg.get(k), f"Missing UPM key: {k}"
+          bad_re = re.compile("(" + "|".join(["zhang" + "xian", "gugu" + "gove", "haochen" + "yangka", "/Us" + "ers/"]) + ")", re.I)
+          taboo = chr(0x6b7b)
+          for p in pathlib.Path(".").rglob("*"):
+              if ".git" in p.parts or not p.is_file():
+                  continue
+              if p.suffix.lower() in {".png", ".gif", ".mp4", ".webp", ".jpg"}:
+                  continue
+              txt = p.read_text(encoding="utf-8", errors="ignore")
+              assert not bad_re.search(txt), f"Sensitive token found in {p}"
+              assert taboo not in txt, f"Forbidden character found in {p}"
+          print("UPM_AND_HYGIENE_OK:", pkg["name"], pkg["version"])
+          PY
