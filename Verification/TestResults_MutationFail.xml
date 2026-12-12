@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <test-run id="2" testcasecount="13" result="Failed(Child)" total="13" passed="12" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-10 06:13:46Z" end-time="2026-12-10 06:13:46Z" duration="0.0283412">
-  <test-suite type="TestSuite" id="1000" name="03_净室MIT核_Unity6工程" fullname="03_净室MIT核_Unity6工程" runstate="Runnable" testcasecount="13" result="Failed" site="Child" start-time="2026-12-10 06:13:46Z" end-time="2026-12-10 06:13:46Z" duration="0.028341" total="13" passed="12" failed="1" inconclusive="0" skipped="0" asserts="0">
+  <test-suite type="TestSuite" id="1000" name="Unity6_CleanRoom_MIT_Core" fullname="Unity6_CleanRoom_MIT_Core" runstate="Runnable" testcasecount="13" result="Failed" site="Child" start-time="2026-12-10 06:13:46Z" end-time="2026-12-10 06:13:46Z" duration="0.028341" total="13" passed="12" failed="1" inconclusive="0" skipped="0" asserts="0">
     <properties>
       <property name="platform" value="EditMode" />
     </properties>
