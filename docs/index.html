@@ -170,10 +170,9 @@
         </div>
       </div>
       <div class="nav-actions">
-        <button id="lang-btn" class="btn lang-toggle" type="button">简体中文</button>
         <a class="btn" href="https://github.com/sim2ai/unity6-industrial-twin-failsafe-core" target="_blank" rel="noopener" data-i18n="navRepo">GitHub Repo &amp; C# Source ↗</a>
         <a class="btn btn-primary" href="https://en.sim2ai.cn/#starter-kit" target="_blank" rel="noopener" data-i18n="navKit">Unity 6 Starter Kit ($99/$399) ↗</a>
-        <a class="btn" href="https://sim2ai.cn/" target="_blank" rel="noopener">sim2ai.cn ↗</a>
+        <a class="btn" href="https://en.sim2ai.cn/" target="_blank" rel="noopener">en.sim2ai.cn ↗</a>
       </div>
     </header>
 
@@ -421,112 +420,6 @@
   </div>
 
   <script>
-    const I18N = {
-      en: {
-        langBtn: "简体中文",
-        brandTitle: "SIM2AI · Clean-Room Unity 6.3 Deterministic Twin Sandbox",
-        navRepo: "GitHub Repo & C# Source ↗",
-        navKit: "Unity 6 Starter Kit ($99/$399) ↗",
-        kicker: "ZERO-INSTALL INTERACTIVE FIELD EXAM SANDBOX",
-        heroTitle: "Test the 4 Deterministic Rules Before Trusting Any 3D Digital Twin",
-        heroLead: "Pure client-side simulation implementing the exact MIT-licensed C# state machines from this repository. Compare a typical animation-only dashboard (left) against the deterministic kernel (right) in real time.",
-        tab1: "Sensor Unplug & Late Packet",
-        tab2: "Coast-Down & E-Stop Latch",
-        tab3: "Lane Lease & Live Capture",
-        tab4: "10× Clock (30 vs 60 FPS)",
-        t1Cut: "Unplug M12 Cable",
-        t1Late: "Inject Delayed Packet (#41)",
-        t1Feed: "Send 1 Fresh Packet (+Seq)",
-        t1Reset: "Reconnect Stream (3 Good Packets)",
-        t1BadTitle: "Lazy Dashboard (Refresh in OnPacket Only)",
-        t1BadSub: "Last Rendered Level Probe Reading",
-        t1GoodTitle: "SIM2AI Kernel (OnPacket + 50Hz OnTick Split)",
-        t2Start: "RequestStart()",
-        t2Estop: "Slam Spring E-Stop",
-        t2RelBtn: "Release Spring Button (No Reset)",
-        t2Reset: "1. TryManualReset()",
-        t2Valve: "Attempt OpenRinseValve()",
-        t2BadTitle: "Single-Enum State (Instant Zero + Auto-Restart Trap)",
-        t2GoodTitle: "SIM2AI EquipmentInterlock (Orthogonal Latch)",
-        t3Stale: "Replay Stale Release (Gen #0)",
-        t3Clear: "Confirm Clear & Release",
-        t3BadTitle: "Unversioned Lock (Late Message Unlocks Wrong Truck)",
-        t3GoodTitle: "SIM2AI SharedResourceArbiter (Generation Token)",
-        t3VidTitle: "Unity 6.3 Live Capture · PortTwin Handover Lane",
-        t3LogTitle: "Raw JSON Frame Proof (telemetry_s07.json)",
-        t4Run: "Run 2.0s Real-Time at 10× Speed (30 FPS vs 60 FPS)",
-        t4Reset: "Reset Clocks",
-        t4BadTitle: "Frame-Coupled Update() Speed-Up",
-        t4GoodTitle: "SIM2AI InteractiveClockPump (Fixed 50 Hz Step)",
-        t4VidTitle: "AquaTwin Lab Cutaway · Real Process Simulation",
-        f1Title: "01 · Clean-Room MIT Core ($0)",
-        f1Desc: "Clone the 4 pure C# primitives, 13 NUnit tests, and raw PortTwin JSON telemetry directly from GitHub.",
-        f2Title: "02 · Unity 6 Starter Kit ($99 / $399)",
-        f2Desc: "Multi-channel telemetry adapters, 3-unit coupled plant & yard scenes, fault HUDs, 66-assertion harness & 25-page field guide.",
-        f3Title: "03 · Async Architecture Audit",
-        f3Desc: "48–72h written redline teardown of telemetry custody, interlocks, and 10× determinism · xian@sim2ai.cn"
-      },
-      zh: {
-        langBtn: "English",
-        brandTitle: "物理AI张先 · Unity 6.3 确定性数字孪生免安装交互沙盘",
-        navRepo: "GitHub 仓库与 C# 源码 ↗",
-        navKit: "Unity 6 完整商业套件 ↗",
-        kicker: "免安装 · 浏览器实时复现 4 道确定性考题",
-        heroTitle: "不看大屏炫不炫：直接亲手实测 4 道确定性物理考题",
-        heroLead: "本沙盘在浏览器本地 1:1 运行仓库同源 MIT C# 状态机规则。左侧展示常见“偷懒动画大屏”如何失真，右侧展示 SIM2AI 确定性内核如何实时拦住故障。",
-        tab1: "拔网线与迟到旧包拦截",
-        tab2: "惯性滑行与急停松手闭锁",
-        tab3: "单道代次租约 + 实机录屏",
-        tab4: "30 vs 60 FPS 跑 10 倍速",
-        t1Cut: "拔掉 M12 传感器网线",
-        t1Late: "注入 30 分钟前旧包 (#41)",
-        t1Feed: "重连补发 1 条新包 (+Seq)",
-        t1Reset: "恢复信号并连发 3 条新包",
-        t1BadTitle: "偷懒写法（仅在收包回调刷新）",
-        t1BadSub: "大屏停留在最后一次渲染读数",
-        t1GoodTitle: "SIM2AI 内核（收包与 50Hz 时钟巡检分家）",
-        t2Start: "请求启动风机 RequestStart()",
-        t2Estop: "拍下自复位急停按钮",
-        t2RelBtn: "松开急停按钮（不人工复位）",
-        t2Reset: "1. 人工解锁 TryManualReset()",
-        t2Valve: "尝试打开下游冲洗阀",
-        t2BadTitle: "偷懒单枚举写法（瞬间归零 + 松手自启）",
-        t2GoodTitle: "SIM2AI EquipmentInterlock（物理惯性与闭锁双正交）",
-        t3Stale: "重放过期释放指令 (Gen #0)",
-        t3Clear: "确认净空并正式释放通道",
-        t3BadTitle: "无代次普通锁（旧消息直接误解锁）",
-        t3GoodTitle: "SIM2AI SharedResourceArbiter（单调代次令牌）",
-        t3VidTitle: "Unity 6.3 实机录屏 · PortTwin 单道交接仲裁",
-        t3LogTitle: "原始 JSON 帧日志实证 (telemetry_s07.json)",
-        t4Run: "以 10 倍速运行 2 秒真实时间（30 FPS vs 60 FPS）",
-        t4Reset: "重置双屏时钟",
-        t4BadTitle: "步长绑定帧率的偷懒写法",
-        t4GoodTitle: "SIM2AI 固定步长累加器（50 Hz 零漂移）",
-        t4VidTitle: "AquaTwin Lab 水厂切面 · 实机运行对比",
-        f1Title: "01 · 净室 MIT 开源核（免费）",
-        f1Desc: "直接从 GitHub 获取 4 大纯 C# 原语、13 项 NUnit 故障回归测试与脱敏港口日志。",
-        f2Title: "02 · Unity 6 完整套件 ($99 / $399)",
-        f2Desc: "多通道防抖适配器、3 单元耦合水厂/港口完整场景、故障 HUD、66 项回归脚手架与 25 页工程指南。",
-        f3Title: "03 · 企业方案体检 / 异步架构评审",
-        f3Desc: "48–72 小时交付《红线诊断报告 + 净室接口蓝图 + 复验条件》· xian@sim2ai.cn"
-      }
-    };
-
-    let lang = (location.hostname === "sim2ai.cn" || location.hostname === "www.sim2ai.cn" || new URLSearchParams(location.search).get("lang") === "zh") ? "zh" : "en";
-    function applyLang() {
-      const dict = I18N[lang];
-      document.getElementById("lang-btn").textContent = dict.langBtn;
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const k = el.dataset.i18n;
-        if (dict[k]) el.textContent = dict[k];
-      });
-    }
-    if (lang === "zh") applyLang();
-    document.getElementById("lang-btn").addEventListener("click", () => {
-      lang = lang === "en" ? "zh" : "en";
-      applyLang();
-    });
-
     // Tab switching
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
