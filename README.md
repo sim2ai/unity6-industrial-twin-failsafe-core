@@ -14,6 +14,11 @@
 > **Visual fidelity sells the first slide. Deterministic C# state machines earn production trust.**
 
 <p align="center">
+  <img src="./docs/media/failsafe_comparison_hero.gif" alt="15-Second Fault Comparison: Typical Animation Dashboard vs. SIM2AI Deterministic C# Kernel" width="100%" />
+</p>
+<p align="center"><em>15-second live comparison — Exam 01 Sensor Disconnect · Exam 02 E-Stop Coast-Down &amp; Latch · Exam 03–04 Generation Lease &amp; 50 Hz Clock</em></p>
+
+<p align="center">
   <img src="./docs/media/deterministic_firewall_architecture.svg" alt="4-Layer Deterministic Digital Twin Firewall Architecture" width="100%" />
 </p>
 
