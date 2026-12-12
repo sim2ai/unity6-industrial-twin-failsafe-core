@@ -1,10 +1,10 @@
-# PortTwin Lab · Unity 6.3 港口原始遥测与压测记录说明
+# PortTwin Lab · Unity 6.3 Raw Telemetry & Stress Test Audit Notes
 
-本目录包含正片考题 03 与考题 04 对应的两份 `PortTwin Lab` Unity 6.3 实机采集原始 JSON 日志（已脱敏）：
+This directory contains sanitized raw JSON captures from the `PortTwin Lab` Unity 6.3 reference environment covering Field Exams 03 and 04 *(all numerical telemetry, timestamps, and container counts remain bit-identical to the original Unity captures; Chinese status labels were normalized to English engineering tokens for international CI consistency)*:
 
-1. `telemetry_s07.json` — **单车道交接排队与速度判停实测**
-   - 核查要点：先按 `frame` 检索 `f350` 与 `f500` 区间，验证前车未清空通道时，后车即使已被打上排队/停靠标签，实时速度仍处于减速滑行（约 `3.1 km/h -> 0.0 km/h`），且全程集装箱账本保持 `21 / 21` 守恒。
-2. `telemetry_s08.json` — **二号岸桥故障与 1× / 4× / 10× 连续压测记录**
-   - 核查要点：对比不同模拟倍速切换期间的放行序列与集装箱总量账本，核验不存在静默丢步或箱数账本漂移。
+1. `telemetry_s07.json` — **Single-Lane Handover Queueing & Deceleration Audit**
+   - Audit points: inspect frames around `f350` (`3.1 km/h` active deceleration) and `f500` (`0.0 km/h` `HELD_OUTSIDE_YELLOW_GATE`), confirming trailing unit clearance stays locked until the lead unit confirms lane clear, while total container accounting remains conserved at `21 / 21`.
+2. `telemetry_s08.json` — **Quay Crane #2 Fault & Continuous `1× / 4× / 10×` Speed-Scale Stress Log**
+   - Audit points: compare grant order and cumulative container ledger transitions across `1×`, `4×`, and `10×` simulation speed-ups, confirming zero dropped steps or ledger drift.
 
-> 注：配套工业现场安全逻辑由独立硬件 PLC 与急停回路兜底，仿真核心仅负责确定性沙盘推演与审计校验。
+> Notice: Physical plant safety must always remain enforced by independent hardware PLCs and hardwired E-Stop circuits. These simulation captures verify deterministic software state custody only.
