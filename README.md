@@ -4,10 +4,10 @@
 [![Unity 6.3](https://img.shields.io/badge/Unity-6000.3.28f1-111827?style=flat-square&logo=unity)](https://unity.com/)
 [![Live Sandbox](https://img.shields.io/badge/Zero--Install%20Demo-Launch%20Interactive%20Sandbox-22D3EE?style=flat-square)](https://sim2ai.github.io/unity6-industrial-twin-failsafe-core/)
 [![NUnit EditMode](https://img.shields.io/badge/NUnit%20Fault%20Gate-13%2F13%20PASS-10B981?style=flat-square)](#reproduce-nunit--mutation-gate)
-[![UPM Ready](https://img.shields.io/badge/Unity%20UPM-Git%20URL%20Install-6366F1?style=flat-square)](#quick-install-via-unity-package-manager-upm)
+[![UPM Ready](https://img.shields.io/badge/Unity%20UPM-v1.1.0%20Git%20URL-6366F1?style=flat-square)](#quick-install-via-unity-package-manager-upm)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0EA5E9?style=flat-square)](./LICENSE)
 
-**[English](./README.md) · [简体中文说明](./README_CN.md) · [▶ Launch Zero-Install Interactive Fault Sandbox (GitHub Pages)](https://sim2ai.github.io/unity6-industrial-twin-failsafe-core/) · [Cloudflare Mirror (en.sim2ai.cn/demo)](https://en.sim2ai.cn/demo/) · [中文主站 (sim2ai.cn)](https://sim2ai.cn/)**
+**[▶ Launch Zero-Install Interactive Fault Sandbox (GitHub Pages)](https://sim2ai.github.io/unity6-industrial-twin-failsafe-core/) · [Cloudflare Mirror (en.sim2ai.cn/demo)](https://en.sim2ai.cn/demo/) · [Release v1.1.0](https://github.com/sim2ai/unity6-industrial-twin-failsafe-core/releases/tag/v1.1.0) · [SIM2AI Portal (en.sim2ai.cn)](https://en.sim2ai.cn/)**
 
 > **Most industrial 3D digital twins fail their most important test in under 5 seconds: unplug one sensor cable.**  
 > In showroom-grade demos, gauges stay green at the last known number, blowers stop instantaneously on zero inertia, and 10× speed-up runs twice as fast on a 60 FPS monitor as on a 30 FPS screen.  
@@ -18,13 +18,13 @@
 </p>
 
 > **▶ Want to test it in 10 seconds without installing Unity?**  
-> Open the **[Zero-Install Interactive Fault Sandbox](https://sim2ai.github.io/unity6-industrial-twin-failsafe-core/)** (also hosted at [`https://en.sim2ai.cn/demo/`](https://en.sim2ai.cn/demo/)) — toggle **EN / 中文**, cut the M12 cable, inject delayed packet `#41`, slam a spring-return E-stop, replay a stale lane release token, and watch the live `Unity 6.3` captures side-by-side in your browser.
+> Open the **[Zero-Install Interactive Fault Sandbox](https://sim2ai.github.io/unity6-industrial-twin-failsafe-core/)** (also hosted at [`https://en.sim2ai.cn/demo/`](https://en.sim2ai.cn/demo/)) — cut the M12 cable, inject delayed packet `#41`, slam a spring-return E-stop, replay a stale lane release token, and watch the live `Unity 6.3` captures side-by-side in your browser.
 
 ---
 
 ## Live Unity 6.3 System Captures (`AquaTwin Lab` & `PortTwin Lab`)
 
-Sanitized clean-room reference scenarios verifying telemetry custody, inertial coast-down interlocks, single-lane lease arbitration, and fixed-step multi-speed replay *(full `1080p` raw `.mp4` attached in [Release `v1.0.0`](https://github.com/sim2ai/unity6-industrial-twin-failsafe-core/releases/tag/v1.0.0))*:
+Sanitized clean-room reference scenarios verifying telemetry custody, inertial coast-down interlocks, single-lane lease arbitration, and fixed-step multi-speed replay *(full `1080p` raw `.mp4` attached in [Release `v1.0.0`](https://github.com/sim2ai/unity6-industrial-twin-failsafe-core/releases/tag/v1.0.0); UPM `v1.1.0` bundle in [Release `v1.1.0`](https://github.com/sim2ai/unity6-industrial-twin-failsafe-core/releases/tag/v1.1.0))*:
 
 | **AquaTwin Lab · Process Cutaway & Dosing Interlock** | **PortTwin Lab · Single-Lane Handover (`f350 → f500`)** |
 | :---: | :---: |
@@ -55,7 +55,11 @@ All 13 fault-injection and mutation tests live in [`DeterministicTwinFaultTests.
 In Unity (`2022.3+` / `Unity 6.3`), open **Window → Package Manager → `+` → Add package from git URL...** and paste:
 
 ```text
+# Track latest main branch:
 https://github.com/sim2ai/unity6-industrial-twin-failsafe-core.git?path=/Assets/PhysicalAILab.DeterministicTwin
+
+# Or pin immutable release v1.1.0:
+https://github.com/sim2ai/unity6-industrial-twin-failsafe-core.git?path=/Assets/PhysicalAILab.DeterministicTwin#v1.1.0
 ```
 
 *(Or run the standalone `.NET 8` CI suite directly without Unity via `dotnet test ci/DeterministicTwin.CI.Tests.csproj`.)*
@@ -77,7 +81,7 @@ Unity -batchmode -quit -nographics -projectPath . \
 - [`Verification/nunit_summary.json`](./Verification/nunit_summary.json) — Machine-readable summary of all 13 baseline passes (`0.0257s`) & `T06` mutation failure (`0.0283s`).
 - [`Verification/PortTwin_Raw_Telemetry/telemetry_s07.json`](./Verification/PortTwin_Raw_Telemetry/telemetry_s07.json) — 622-frame single-lane arbitration capture (`frame 350` decelerating through `3.1 km/h` → `frame 500` settled at `0.0 km/h` outside yellow gate, `21 / 21` container balance preserved).
 - [`Verification/PortTwin_Raw_Telemetry/telemetry_s08.json`](./Verification/PortTwin_Raw_Telemetry/telemetry_s08.json) — Crane #2 fault + continuous `1× / 4× / 10×` scale switching trace.
-- [`docs/SIM2AI_Digital_Twin_Audit_Checklist_EN.md`](./docs/SIM2AI_Digital_Twin_Audit_Checklist_EN.md) & [`docs/SIM2AI_数字孪生架构体检样板_CN.md`](./docs/SIM2AI_数字孪生架构体检样板_CN.md) — Printable 1-page acceptance audit checklist for technical leads and procurement reviews.
+- [`docs/SIM2AI_Digital_Twin_Audit_Checklist_EN.md`](./docs/SIM2AI_Digital_Twin_Audit_Checklist_EN.md) — Printable 1-page acceptance audit checklist for technical leads and procurement reviews.
 
 ---
 
@@ -92,8 +96,8 @@ If you want to accelerate production integration beyond the 4 minimal MIT primit
 | **Fixed-Scope Async Audit (`$1,200–$2,500`)** | 48–72h written architectural teardown of your telemetry custody, coast-down interlocks, clock drift, and AI-to-control boundary (Zero meeting bloat; `UTC+8` async delivery) | **[Request Scoped Audit →](https://en.sim2ai.cn/#intake)** |
 
 - **Zero-Install Browser Fault Sandbox**: [`https://sim2ai.github.io/unity6-industrial-twin-failsafe-core/`](https://sim2ai.github.io/unity6-industrial-twin-failsafe-core/) (Mirror: [`https://en.sim2ai.cn/demo/`](https://en.sim2ai.cn/demo/))
-- **English Portal & Live Evidence Viewer**: [`https://en.sim2ai.cn/`](https://en.sim2ai.cn/)
-- **中文主站与企业方案体检入口**: [`https://sim2ai.cn/`](https://sim2ai.cn/)
+- **Official Release (`v1.1.0`)**: [`https://github.com/sim2ai/unity6-industrial-twin-failsafe-core/releases/tag/v1.1.0`](https://github.com/sim2ai/unity6-industrial-twin-failsafe-core/releases/tag/v1.1.0)
+- **SIM2AI Portal & Live Evidence Viewer**: [`https://en.sim2ai.cn/`](https://en.sim2ai.cn/)
 - **Direct Engineering Contact**: `xian@sim2ai.cn`
 
 ---
