@@ -44,7 +44,7 @@ jobs:
           fi
           echo "MUTATION_CAUGHT_OK (T06 failed as expected, exit=$TEST_EXIT)"
 
-      - name: Validate UPM Manifest & Clean-Room Hygiene
+      - name: Validate UPM Manifest & Clean-Room English Hygiene
         run: |
           python3 - <<'PY'
           import json, pathlib, re
@@ -52,14 +52,16 @@ jobs:
           for k in ("name", "version", "displayName", "unity", "license"):
               assert pkg.get(k), f"Missing UPM key: {k}"
           bad_re = re.compile("(" + "|".join(["zhang" + "xian", "gugu" + "gove", "haochen" + "yangka", "/Us" + "ers/"]) + ")", re.I)
+          cjk_re = re.compile(r"[\u4e00-\u9fff]")
           taboo = chr(0x6b7b)
           for p in pathlib.Path(".").rglob("*"):
               if ".git" in p.parts or not p.is_file():
                   continue
-              if p.suffix.lower() in {".png", ".gif", ".mp4", ".webp", ".jpg"}:
+              if p.suffix.lower() in {".png", ".gif", ".mp4", ".webp", ".jpg", ".jpeg"}:
                   continue
               txt = p.read_text(encoding="utf-8", errors="ignore")
               assert not bad_re.search(txt), f"Sensitive token found in {p}"
+              assert not cjk_re.search(txt), f"Non-English CJK character found in {p}"
               assert taboo not in txt, f"Forbidden character found in {p}"
           print("UPM_AND_HYGIENE_OK:", pkg["name"], pkg["version"])
           PY
