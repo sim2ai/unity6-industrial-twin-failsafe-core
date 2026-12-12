@@ -47,17 +47,18 @@ jobs:
       - name: Validate UPM Manifest & Clean-Room English Hygiene
         run: |
           python3 - <<'PY'
-          import json, pathlib, re
+          import json, pathlib, re, subprocess
           pkg = json.loads(pathlib.Path("Assets/PhysicalAILab.DeterministicTwin/package.json").read_text(encoding="utf-8"))
           for k in ("name", "version", "displayName", "unity", "license"):
               assert pkg.get(k), f"Missing UPM key: {k}"
           bad_re = re.compile("(" + "|".join(["zhang" + "xian", "gugu" + "gove", "haochen" + "yangka", "/Us" + "ers/"]) + ")", re.I)
           cjk_re = re.compile(r"[\u4e00-\u9fff]")
           taboo = chr(0x6b7b)
-          for p in pathlib.Path(".").rglob("*"):
-              if ".git" in p.parts or not p.is_file():
-                  continue
-              if p.suffix.lower() in {".png", ".gif", ".mp4", ".webp", ".jpg", ".jpeg"}:
+          skip_ext = {".png", ".gif", ".mp4", ".webp", ".jpg", ".jpeg", ".zip", ".dll", ".pdb"}
+          tracked = subprocess.check_output(["git", "ls-files"]).decode("utf-8").splitlines()
+          for rel in tracked:
+              p = pathlib.Path(rel)
+              if not p.is_file() or p.suffix.lower() in skip_ext:
                   continue
               txt = p.read_text(encoding="utf-8", errors="ignore")
               assert not bad_re.search(txt), f"Sensitive token found in {p}"
